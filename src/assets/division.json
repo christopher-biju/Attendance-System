@@ -1,0 +1,17 @@
+{
+  "class": [
+    "8","9","10","11","12"
+  ],
+  "division": [
+    "A","B","C"
+  ],
+  "subjects":[
+    "English",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Information Technology (IT)"
+  ]
+
+}
