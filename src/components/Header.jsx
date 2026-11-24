@@ -1,5 +1,4 @@
 import { AppBar, Box, Button, IconButton, Toolbar, Tooltip, Typography } from '@mui/material'
-
 import React from 'react'
 import { Link } from 'react-router-dom'
 
@@ -21,6 +20,7 @@ function Header() {
                     <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
                         <Link to={'/'} className='fw-bold fs-4 text-white text-decoration-none'>MYAttendance</Link>
                     </Typography>
+                    <Link to={'/RegisterStudent'} className='fw-bold text-light text-decoration-none mx-3'>Register New Student</Link>
                     <Link className='fw-bold text-light text-decoration-none mx-3'>View Attendance</Link>
                     <Tooltip title={title}>
                         <Link className='fw-bold text-light text-decoration-none mx-3'>About Us</Link>

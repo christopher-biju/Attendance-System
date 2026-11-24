@@ -1,17 +1,21 @@
 {
   "class": [
-    "8","9","10","11","12"
+    "11A",
+    "11B",
+    "12A",
+    "12B"
   ],
-  "division": [
-    "A","B","C"
-  ],
-  "subjects":[
+  
+  "subjects": [
     "English",
     "Mathematics",
     "Physics",
     "Chemistry",
     "Biology",
     "Information Technology (IT)"
+  ],
+  "hour": [
+    "1",
+    "2"
   ]
-
 }

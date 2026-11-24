@@ -9,7 +9,7 @@ function Marking() {
                 <div className='row'>
                     <div className='col-4'>
                         <FormControl variant="standard" className='w-75 container-fluid mb-5'>
-                            <InputLabel id="demo-simple-select-label">Select Division</InputLabel>
+                            <InputLabel id="demo-simple-select-label">Select Class</InputLabel>
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
@@ -25,14 +25,14 @@ function Marking() {
                     </div>
                     <div className='col-4'>
                         <FormControl variant="standard" className='w-75 container-fluid mb-5'>
-                            <InputLabel id="demo-simple-select-label">Select Division</InputLabel>
+                            <InputLabel id="demo-simple-select-label">Select Hour</InputLabel>
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
                                 label="job"
                             >
                                 {
-                                    division.division.map(divi => (
+                                    division.hour.map(divi => (
                                         <MenuItem key={divi} value={divi}>{divi}</MenuItem>
                                     ))
                                 }
