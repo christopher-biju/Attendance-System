@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import Button from '@mui/material/Button';
 import division from "../../src/assets/division.json";
 import  {saveStudentApi}  from '../service/apiService'
-
 import { FormControl, InputLabel, MenuItem, Select, Stack, TextField } from '@mui/material';
 import { toast } from 'react-toastify';
 
@@ -10,7 +9,6 @@ function register() {
     const [studentName, setStudentName] = useState({
         fullname: "", Class:""
     });
-
     const handleSave = async () => {
     //make api call to save resume whenever the finish button clicks
     const { fullname, Class} = studentName
