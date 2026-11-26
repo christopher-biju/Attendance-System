@@ -11,3 +11,7 @@ export const getAllStudents = async () => {
 export const saveAttendanceApi = async (attendance) => {
     return await axiosService("POST","/attendance",attendance)
 }
+
+export const getAttendance = async () => {
+    return await axiosService("GET",`/attendance`,{})
+}
