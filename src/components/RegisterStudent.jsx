@@ -1,22 +1,29 @@
 import React, { useState } from 'react'
 import Button from '@mui/material/Button';
 import division from "../../src/assets/division.json";
-import student from "../../src/assets/student.json";
+import  {saveStudentApi}  from '../service/apiService'
+
 import { FormControl, InputLabel, MenuItem, Select, Stack, TextField } from '@mui/material';
 import { toast } from 'react-toastify';
 
 function register() {
-    const [studentName, setStudentName] = useState("")
-    const [studentClass, setStudentClass] = useState("")
-    const registerstd = () => {
-        if(studentName && studentClass){
-            console.log(studentName);
-            console.log(studentClass);
-        }
-        else{
-            toast.warning("please fill the form completely !")
-        }
-    };
+    const [studentName, setStudentName] = useState({
+        fullname: "", Class:""
+    });
+
+    const handleSave = async () => {
+    //make api call to save resume whenever the finish button clicks
+    const { fullname, Class} = studentName
+
+    if (fullname && Class) {
+      const response = await saveStudentApi(studentName)
+      console.log(response);
+      toast.success("Student Registered successfully")      
+    }
+    else {
+      toast.warning("please fill the form completely !")
+    }
+  }
     return (
         <div className='p-5' style={{ height: '80vh' }}>
             <div className='d-flex justify-content-center align-items-center'>
@@ -26,15 +33,15 @@ function register() {
                             id="full-name"
                             label="Full Name"
                             variant="standard"
-                            onChange={e => setStudentName(e.target.value)}
+                        value={studentName.fullname} onChange={e => setStudentName({ ...studentName, fullname: e.target.value })}
                         />
                         <FormControl variant="standard" className='w-75 container-fluid my-5'>
                             <InputLabel id="demo-simple-select-label">Select Class</InputLabel>
                             <Select
-                                onChange={e => setStudentClass(e.target.value)}
+                                onChange={e => setStudentName({ ...studentName, Class: e.target.value })}
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                value={studentClass ?? ""}
+                                value={studentName.Class}
                             >
                                 {
                                     division.class.map(divi => (
@@ -45,7 +52,7 @@ function register() {
                         </FormControl>
                     </Stack>
                     <div className='text-end mt-5'>
-                        <Button onClick={registerstd} className='bg-primary text-white'>Register Student</Button>
+                        <Button onClick={handleSave} className='bg-primary text-white'>Register Student</Button>
                     </div>
                 </div>
             </div>

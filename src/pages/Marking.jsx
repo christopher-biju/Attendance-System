@@ -1,8 +1,36 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import division from "../assets/division.json";
 import { Button, FormControl, InputLabel, MenuItem, Select } from '@mui/material';
+import { getAllStudents } from '../service/apiService'
+import { saveAttendanceApi } from '../service/apiService'
+import { toast } from 'react-toastify';
 
 function Marking() {
+    const [attendance, setAttendance] = useState({
+        fullname: "", division: "", status: "", subject: "", hour: ""
+    });
+    const [students, setAllStudents] = useState([])
+    const stdList = students.filter(val => val.Class == attendance.division)
+    console.log(stdList);
+    const handelMark = async () => {
+        const response = await getAllStudents()
+        if (response.status == 200) {
+            setAllStudents(response.data)
+        }
+    }
+    const saveAttendance = async () => {
+        //make api call to save resume whenever the finish button clicks
+        const { fullname, division, status, subject, hour } = attendance
+
+        if (fullname && division && status && subject && hour) {
+            const response = await saveAttendanceApi(attendance)
+            console.log(response);
+            toast.success("Attendance Marked successfully")
+        }
+        else {
+            toast.warning("please fill the form completely !")
+        }
+    }
     return (
         <div className='p-5' style={{ height: '100vh' }}>
             <div className='shadow rounded p-4'>
@@ -11,9 +39,11 @@ function Marking() {
                         <FormControl variant="standard" className='w-75 container-fluid mb-5'>
                             <InputLabel id="demo-simple-select-label">Select Class</InputLabel>
                             <Select
+                                onChange={e => setAttendance({ ...attendance, division: e.target.value })}
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
                                 label="job"
+                                value={attendance.division ?? ""}
                             >
                                 {
                                     division.class.map(divi => (
@@ -27,9 +57,11 @@ function Marking() {
                         <FormControl variant="standard" className='w-75 container-fluid mb-5'>
                             <InputLabel id="demo-simple-select-label">Select Hour</InputLabel>
                             <Select
+                                onChange={e => setAttendance({ ...attendance, hour: e.target.value })}
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                label="job"
+                                label="Hour"
+                                value={attendance.hour ?? ""}
                             >
                                 {
                                     division.hour.map(divi => (
@@ -43,9 +75,11 @@ function Marking() {
                         <FormControl variant="standard" className='w-75 container-fluid mb-5'>
                             <InputLabel id="demo-simple-select-label">Select Subject</InputLabel>
                             <Select
+                                onChange={e => setAttendance({ ...attendance, subject: e.target.value })}
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                label="job"
+                                label="Subject"
+                                value={attendance.subject ?? ""}
                             >
                                 {
                                     division.subjects.map(divi => (
@@ -57,36 +91,45 @@ function Marking() {
                     </div>
                 </div>
                 <div className='text-end'>
-                    <Button className='bg-primary text-white'>Mark Attendance</Button>
+                    <Button onClick={handelMark} className='bg-primary text-white'>Mark Attendance</Button>
                 </div>
-                <div className='mt-4 '>
-                    <table className='table table-hover table-stripped align-middle'>
-                        <thead>
-                            <tr className='table-dark'>
-                                <th style={{ width: '15%' }}>Roll No</th>
-                                <th style={{ width: '15%' }}>Students</th>
-                                <th style={{ width: '15%' }}>status</th>
-                                <th style={{ width: '15%' }} >Ation</th>
+                {
+                    stdList.length > 0 &&
+                    <div>
+                        <div className='mt-4 '>
+                            <table className='table table-hover table-stripped align-middle'>
+                                <thead>
+                                    <tr className='table-dark'>
+                                        <th style={{ width: '15%' }}>Roll No</th>
+                                        <th style={{ width: '15%' }}>Students</th>
+                                        <th style={{ width: '15%' }}>status</th>
+                                        <th style={{ width: '15%' }} >Ation</th>
 
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr >
-                                <td>1</td>
-                                <td>john saji</td>
-                                <td><Button className='bg-warning'></Button></td>
-                                <td>
-                                    <Button className='bg-success text-white'>Present</Button>
-                                    <Button className='bg-danger text-white ms-2'>Present</Button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div className='text-end'>
-                    <Button className='bg-info text-white'>View Status</Button>
-                    <Button className='bg-success text-white ms-2'>Submit</Button>
-                </div>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {
+                                        stdList.map((val, indx) => (
+                                            <tr key={indx}>
+                                                <td>{indx + 1}</td>
+                                                <td>{val.fullname}</td>
+                                                <td><Button className='bg-warning'></Button></td>
+                                                <td>
+                                                    <Button onClick={() => setAttendance({ ...attendance, fullname: val.fullname, status: "present" })} className='bg-success text-white'>Present</Button>
+                                                    <Button onClick={() => setAttendance({ ...attendance, fullname: val.fullname, status: "Absent" })} className='bg-danger text-white ms-2'>Absent</Button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div className='text-end'>
+                            <Button onClick={saveAttendance} className='bg-success text-white ms-2'>Submit</Button>
+                        </div>
+                    </div>
+                }
+
+
             </div>
         </div>
     )
