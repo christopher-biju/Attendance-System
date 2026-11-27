@@ -4,8 +4,10 @@ import division from "../../src/assets/division.json";
 import  {saveStudentApi}  from '../service/apiService'
 import { FormControl, InputLabel, MenuItem, Select, Stack, TextField } from '@mui/material';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 
 function register() {
+    const navigate = useNavigate()
     const [studentName, setStudentName] = useState({
         fullname: "", Class:""
     });
@@ -16,7 +18,8 @@ function register() {
     if (fullname && Class) {
       const response = await saveStudentApi(studentName)
       console.log(response);
-      toast.success("Student Registered successfully")      
+      toast.success("Student Registered successfully") 
+      navigate(`/`);     
     }
     else {
       toast.warning("please fill the form completely !")
